@@ -13,6 +13,7 @@ services:
       - order-service
       - product-service
       - notification-service
+      - buyer-service
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
 
@@ -80,6 +81,19 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__DefaultConnection=Host=postgres;Database=notificationdb;Username=postgres;Password=postgres
+
+  buyer-service:
+    build:
+      context: .
+      dockerfile: Services/Buyer/Buyer.API/Dockerfile
+    ports:
+      - "5006:5006"
+    depends_on:
+      - postgres
+      - rabbitmq
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=buyerdb;Username=postgres;Password=postgres
 
   postgres:
     image: postgres:16-alpine
