@@ -40,6 +40,7 @@ The monolith's bounded contexts are decomposed into the following independently 
 | `order-service` | 5003 | Order management and processing | `OrdersController`, order models |
 | `product-service` | 5004 | Product catalog management | `ProductsController`, product models |
 | `notification-service` | 5005 | Email and in-app notifications | `NotificationService`, notification models |
+| `inventory-service` | 5006 | Stock tracking, reorder management, warehouse locations | `Product.UnitsInStock`, `BuyingPrice`, `IsActive`, `IsDiscontinued` |
 | `api-gateway` | 5000 | YARP reverse proxy, request routing, rate limiting | New — replaces monolith's single entry point |
 
 ## Project Structure
@@ -68,10 +69,14 @@ src/
 │   │   ├── Product.API/
 │   │   ├── Product.Domain/
 │   │   └── Product.Infrastructure/
-│   └── Notification/
-│       ├── Notification.API/
-│       ├── Notification.Domain/
-│       └── Notification.Infrastructure/
+│   ├── Notification/
+│   │   ├── Notification.API/
+│   │   ├── Notification.Domain/
+│   │   └── Notification.Infrastructure/
+│   └── Inventory/
+│       ├── Inventory.API/          # Stock management Web API
+│       ├── Inventory.Domain/       # Domain entities and interfaces
+│       └── Inventory.Infrastructure/ # EF Core, repositories
 ├── Shared/
 │   ├── Shared.Contracts/          # Shared DTOs, events, interfaces
 │   └── Shared.Infrastructure/     # Common middleware, logging, health checks

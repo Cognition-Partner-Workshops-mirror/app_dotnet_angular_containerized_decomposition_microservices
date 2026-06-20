@@ -1,0 +1,120 @@
+<!-- Inventory item detail view with inline editing and movement history -->
+<div class="detail-container">
+  <a routerLink="/inventory" class="back-link">&larr; Back to Inventory</a>
+
+  <div *ngIf="loading" class="status-message">Loading...</div>
+  <div *ngIf="error" class="status-message error">{{ error }}</div>
+  <div *ngIf="successMessage" class="status-message success">{{ successMessage }}</div>
+
+  <div *ngIf="item && !loading" class="detail-content">
+    <header class="detail-header">
+      <h2>{{ item.productName ?? item.sku }}</h2>
+      <div class="header-actions">
+        <button *ngIf="!editing" class="btn" (click)="startEdit()">Edit</button>
+        <a [routerLink]="['/inventory', item.id, 'adjust']" class="btn btn-primary">Adjust Stock</a>
+      </div>
+    </header>
+
+    <!-- Read-only view -->
+    <div *ngIf="!editing" class="info-grid">
+      <div class="info-item">
+        <label>SKU</label>
+        <span>{{ item.sku }}</span>
+      </div>
+      <div class="info-item">
+        <label>Product ID</label>
+        <span>{{ item.productId }}</span>
+      </div>
+      <div class="info-item">
+        <label>Quantity On Hand</label>
+        <span [class.low-stock-value]="item.isLowStock">{{ item.quantityOnHand }}</span>
+      </div>
+      <div class="info-item">
+        <label>Reorder Level</label>
+        <span>{{ item.reorderLevel }}</span>
+      </div>
+      <div class="info-item">
+        <label>Reorder Quantity</label>
+        <span>{{ item.reorderQuantity }}</span>
+      </div>
+      <div class="info-item">
+        <label>Unit Cost</label>
+        <span>{{ item.unitCost | currency }}</span>
+      </div>
+      <div class="info-item">
+        <label>Warehouse Location</label>
+        <span>{{ item.warehouseLocation ?? 'N/A' }}</span>
+      </div>
+      <div class="info-item">
+        <label>Status</label>
+        <span>
+          <span *ngIf="item.isDiscontinued" class="badge badge-discontinued">Discontinued</span>
+          <span *ngIf="!item.isActive" class="badge badge-inactive">Inactive</span>
+          <span *ngIf="item.isActive && !item.isDiscontinued" class="badge badge-ok">Active</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Edit form -->
+    <form *ngIf="editing" class="edit-form" (ngSubmit)="saveEdit()">
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" [(ngModel)]="editModel.productName" name="productName" />
+      </div>
+      <div class="form-group">
+        <label>Reorder Level</label>
+        <input type="number" [(ngModel)]="editModel.reorderLevel" name="reorderLevel" min="0" />
+      </div>
+      <div class="form-group">
+        <label>Reorder Quantity</label>
+        <input type="number" [(ngModel)]="editModel.reorderQuantity" name="reorderQuantity" min="1" />
+      </div>
+      <div class="form-group">
+        <label>Unit Cost</label>
+        <input type="number" [(ngModel)]="editModel.unitCost" name="unitCost" min="0" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label>Warehouse Location</label>
+        <input type="text" [(ngModel)]="editModel.warehouseLocation" name="warehouseLocation" />
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" [(ngModel)]="editModel.isActive" name="isActive" /> Active</label>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" [(ngModel)]="editModel.isDiscontinued" name="isDiscontinued" /> Discontinued</label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </form>
+
+    <!-- Stock movement history -->
+    <section class="movements-section">
+      <h3>Stock Movement History</h3>
+      <table class="movements-table" *ngIf="movements.length > 0">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Quantity</th>
+            <th>Reason</th>
+            <th>Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of movements">
+            <td>{{ m.movementDate | date:'medium' }}</td>
+            <td>{{ m.movementType }}</td>
+            <td [class.positive]="m.quantity > 0" [class.negative]="m.quantity < 0">
+              {{ m.quantity > 0 ? '+' : '' }}{{ m.quantity }}
+            </td>
+            <td>{{ m.reason ?? '-' }}</td>
+            <td>{{ m.referenceNumber ?? '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="movements.length === 0" class="empty-message">No stock movements recorded</p>
+    </section>
+  </div>
+</div>

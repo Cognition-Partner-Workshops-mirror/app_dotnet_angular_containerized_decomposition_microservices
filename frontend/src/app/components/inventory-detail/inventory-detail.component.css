@@ -1,0 +1,144 @@
+/* Inventory detail styles */
+.detail-container {
+  padding: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.info-item label {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 0.25rem;
+}
+
+.info-item span {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.low-stock-value {
+  color: #dc3545;
+  font-weight: 700 !important;
+}
+
+.edit-form {
+  max-width: 500px;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 0.75rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+  width: 100%;
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.movements-section {
+  margin-top: 2rem;
+}
+
+.movements-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.movements-table th,
+.movements-table td {
+  padding: 0.4rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.movements-table thead th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.positive { color: #28a745; font-weight: 600; }
+.negative { color: #dc3545; font-weight: 600; }
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-ok { background-color: #28a745; color: #fff; }
+.badge-inactive { background-color: #6c757d; color: #fff; }
+.badge-discontinued { background-color: #dc3545; color: #fff; }
+
+.btn {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  border: 1px solid #0d6efd;
+  color: #0d6efd;
+  background: transparent;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+.status-message {
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.status-message.error { color: #dc3545; }
+.status-message.success { color: #28a745; }
+
+.empty-message {
+  color: #999;
+  text-align: center;
+}

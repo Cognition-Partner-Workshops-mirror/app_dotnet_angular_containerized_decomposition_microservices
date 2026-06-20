@@ -1,0 +1,49 @@
+# ArgoCD Application manifest for inventory-service in the staging environment
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: inventory-service-staging
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: decomposition-app
+    environment: staging
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Cognition-Partner-Workshops-mirror/app_dotnet_angular_containerized_decomposition_microservices.git
+    targetRevision: workshop-vishwanath
+    path: helm/inventory-service
+    helm:
+      valueFiles:
+        - values.yaml
+      # Staging-specific overrides
+      parameters:
+        - name: replicaCount
+          value: "2"
+        - name: image.tag
+          value: staging-latest
+        - name: autoscaling.enabled
+          value: "true"
+        - name: autoscaling.minReplicas
+          value: "2"
+        - name: autoscaling.maxReplicas
+          value: "4"
+        - name: resources.requests.cpu
+          value: 100m
+        - name: resources.requests.memory
+          value: 128Mi
+        - name: resources.limits.cpu
+          value: 500m
+        - name: resources.limits.memory
+          value: 256Mi
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: decomposition-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,47 @@
+# ArgoCD Application manifest for inventory-service in the dev environment
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: inventory-service-dev
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: decomposition-app
+    environment: dev
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Cognition-Partner-Workshops-mirror/app_dotnet_angular_containerized_decomposition_microservices.git
+    targetRevision: workshop-vishwanath
+    path: helm/inventory-service
+    helm:
+      valueFiles:
+        - values.yaml
+      # Dev-specific overrides
+      parameters:
+        - name: replicaCount
+          value: "1"
+        - name: image.tag
+          value: dev-latest
+        - name: autoscaling.enabled
+          value: "false"
+        - name: resources.requests.cpu
+          value: 50m
+        - name: resources.requests.memory
+          value: 64Mi
+        - name: resources.limits.cpu
+          value: 250m
+        - name: resources.limits.memory
+          value: 128Mi
+        - name: ingress.annotations.cert-manager\.io/cluster-issuer
+          value: letsencrypt-staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: decomposition-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
