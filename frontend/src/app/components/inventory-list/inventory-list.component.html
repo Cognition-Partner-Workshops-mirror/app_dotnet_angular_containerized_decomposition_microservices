@@ -1,0 +1,81 @@
+<!-- Inventory list view with search, filter, and low-stock highlighting -->
+<div class="inventory-container">
+  <header class="page-header">
+    <h2>Inventory Management</h2>
+    <div class="header-actions">
+      <a routerLink="/inventory/new" class="btn btn-primary">+ Add Item</a>
+    </div>
+  </header>
+
+  <!-- Search and filter controls -->
+  <div class="filter-bar">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search by SKU, product name, or location..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="applyFilter()"
+    />
+    <label class="filter-toggle">
+      <input
+        type="checkbox"
+        [(ngModel)]="showLowStockOnly"
+        (ngModelChange)="applyFilter()"
+      />
+      Show low stock only
+    </label>
+  </div>
+
+  <!-- Loading and error states -->
+  <div *ngIf="loading" class="status-message">Loading inventory...</div>
+  <div *ngIf="error" class="status-message error">{{ error }}</div>
+
+  <!-- Inventory table -->
+  <table *ngIf="!loading && !error" class="inventory-table">
+    <thead>
+      <tr>
+        <th>SKU</th>
+        <th>Product</th>
+        <th>Qty On Hand</th>
+        <th>Reorder Level</th>
+        <th>Unit Cost</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let item of filteredItems"
+        [class.low-stock]="item.isLowStock"
+        [class.discontinued]="item.isDiscontinued"
+      >
+        <td>{{ item.sku }}</td>
+        <td>{{ item.productName }}</td>
+        <td class="qty-cell">{{ item.quantityOnHand }}</td>
+        <td>{{ item.reorderLevel }}</td>
+        <td>{{ item.unitCost | currency }}</td>
+        <td>{{ item.warehouseLocation }}</td>
+        <td>
+          <span *ngIf="item.isDiscontinued" class="badge badge-discontinued">Discontinued</span>
+          <span *ngIf="!item.isActive" class="badge badge-inactive">Inactive</span>
+          <span *ngIf="item.isLowStock && item.isActive && !item.isDiscontinued" class="badge badge-low">Low Stock</span>
+          <span *ngIf="!item.isLowStock && item.isActive && !item.isDiscontinued" class="badge badge-ok">In Stock</span>
+        </td>
+        <td class="actions-cell">
+          <a [routerLink]="['/inventory', item.id]" class="btn btn-sm">Details</a>
+          <a [routerLink]="['/inventory', item.id, 'adjust']" class="btn btn-sm btn-secondary">Adjust</a>
+        </td>
+      </tr>
+      <tr *ngIf="filteredItems.length === 0">
+        <td colspan="8" class="empty-row">No inventory items found</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4"><strong>Total Valuation</strong></td>
+        <td colspan="4"><strong>{{ totalValuation | currency }}</strong></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

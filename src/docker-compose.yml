@@ -13,6 +13,7 @@ services:
       - order-service
       - product-service
       - notification-service
+      - inventory-service
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
 
@@ -80,6 +81,20 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__DefaultConnection=Host=postgres;Database=notificationdb;Username=postgres;Password=postgres
+
+  # Inventory service — decomposed from monolith's Product.UnitsInStock domain
+  inventory-service:
+    build:
+      context: .
+      dockerfile: Services/Inventory/Inventory.API/Dockerfile
+    ports:
+      - "5006:5006"
+    depends_on:
+      - postgres
+      - rabbitmq
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=inventorydb;Username=postgres;Password=postgres
 
   postgres:
     image: postgres:16-alpine

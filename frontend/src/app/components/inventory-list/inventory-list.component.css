@@ -1,0 +1,128 @@
+/* Inventory list styles */
+.inventory-container {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.inventory-table thead th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  border-bottom: 2px solid #ddd;
+}
+
+/* Low stock rows get a warning background */
+.inventory-table tr.low-stock {
+  background-color: #fff3cd;
+}
+
+.inventory-table tr.discontinued {
+  background-color: #f8d7da;
+  opacity: 0.7;
+}
+
+.qty-cell {
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-low { background-color: #ffc107; color: #333; }
+.badge-ok { background-color: #28a745; color: #fff; }
+.badge-inactive { background-color: #6c757d; color: #fff; }
+.badge-discontinued { background-color: #dc3545; color: #fff; }
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  border: 1px solid #0d6efd;
+  color: #0d6efd;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+.btn-secondary {
+  border-color: #6c757d;
+  color: #6c757d;
+}
+
+.btn-sm {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  margin-right: 0.25rem;
+}
+
+.status-message {
+  padding: 1rem;
+  text-align: center;
+  color: #666;
+}
+
+.status-message.error {
+  color: #dc3545;
+}
+
+.empty-row {
+  text-align: center;
+  color: #999;
+  padding: 2rem !important;
+}

@@ -1,0 +1,8 @@
+apiVersion: v2
+name: inventory-service
+description: >-
+  Inventory microservice Helm chart — stock tracking, reorder management,
+  and warehouse locations, decomposed from the monolith's Product domain.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
